@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f7f4f0" />
   <title>Ashion - Home</title>
 
   <!-- Preload critical assets for performance -->
-  <link rel="preload" as="image" href="images/Women.jpg" />
+  <link rel="preload" as="image" href="images/women.jpg" />
   <link rel="preload" as="font" href="https://fonts.googleapis.com/css2?family=Cookie&display=swap" crossorigin />
 
   <!-- Google Fonts -->
@@ -49,59 +49,64 @@
 
   <!-- AOS (Animate On Scroll) CSS -->
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/homepage.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
 </head>
-<body class="font-sans text-gray-900">
+<body class="home-page font-sans text-gray-900">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
-    <div class="max-w-[1200px] mx-auto px-5 h-20 flex items-center justify-between">
-      <div class="font-display text-4xl">Ashion</div>
-      <nav class="hidden md:block md:ml-8">
-        <ul class="flex items-center gap-6 text-sm font-medium">
-          <li><a class="text-accent" href="#">HOME</a></li>
-          <li><a class="hover:text-accent" href="products.html?category=women">WOMEN'S</a></li>
-          <li><a class="hover:text-accent" href="products.html?category=men">MEN'S</a></li>
-          <li><a class="hover:text-accent" href="products.html">SHOP</a></li>
-          <li><a class="hover:text-accent" href="blog.html">BLOG</a></li>
-          <li><a class="hover:text-accent" href="contact.html">CONTACT</a></li>
-          <li><a class="text-white bg-accent hover:opacity-90 px-3 py-1.5 rounded-full" href="seller-login.html">BECOME SELLER</a></li>
-        </ul>
-      </nav>
-      <a href="products.html" aria-label="Search" class="md:hidden text-gray-700 hover:text-accent mr-3">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-          <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.243 11.893l3.807 3.807a.75.75 0 1 0 1.06-1.06l-3.807-3.807A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd" />
-        </svg>
-      </a>
-      <form role="search" action="products.html" class="hidden md:flex items-center gap-2 mx-4 flex-1 max-w-md">
-        <input name="q" type="search" placeholder="Search products..." class="w-full h-9 px-4 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/60" />
-        <button type="submit" class="h-9 px-4 rounded-full bg-black text-white text-sm font-semibold hover:opacity-90">Search</button>
-      </form>
-      <nav class="flex items-center gap-4 text-xs text-gray-600">
-        <a class="hover:text-gray-900 flex items-center gap-2" href="profile.html" data-auth="in">
-          <img id="headerAvatar" class="w-6 h-6 rounded-full object-cover bg-gray-200" alt="A" />
-          <span>Profile</span>
-        </a>
-        <a class="hover:text-gray-900" href="wishlist.html" data-auth="in">Wishlist</a>
-        <a class="hover:text-gray-900" href="cart.html">Cart</a>
-        <a class="hover:text-gray-900" href="orders.html" data-auth="in">Orders</a>
-        <a class="hover:text-gray-900" href="login.html" data-auth="out">Login</a>
-        <a class="hover:text-gray-900" href="signup.html" data-auth="out">Register</a>
-          <button id="logoutBtn" class="hidden" data-auth="in">Logout</button>
-      </nav>
+  <header class="home-header sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+  <div class="home-header-inner max-w-[1200px] mx-auto px-5 h-16 xl:h-20 flex items-center justify-between">
+    <a href="index.html" class="font-display text-4xl home-logo" aria-label="Ashion home">Ashion</a>
+    <nav class="hidden xl:block xl:ml-8" aria-label="Main navigation">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        <li><a class="text-accent" href="index.html">HOME</a></li>
+        <li><a class="hover:text-accent" href="products.html?category=women">WOMEN'S</a></li>
+        <li><a class="hover:text-accent" href="products.html?category=men">MEN'S</a></li>
+        <li><a class="hover:text-accent" href="products.html">SHOP</a></li>
+        <li><a class="hover:text-accent" href="blog.html">BLOG</a></li>
+        <li><a class="hover:text-accent" href="contact.html">CONTACT</a></li>
+        <li><a class="text-white bg-accent hover:opacity-90 px-3 py-1.5 rounded-full" href="seller-login.html">BECOME SELLER</a></li>
+      </ul>
+    </nav>
+    <a href="products.html" aria-label="Search products" class="home-mobile-action xl:hidden text-gray-700 hover:text-accent">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 4.243 11.893l3.807 3.807a.75.75 0 1 0 1.06-1.06l-3.807-3.807A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" clip-rule="evenodd" /></svg>
+    </a>
+    <form role="search" action="products.html" class="hidden xl:flex items-center gap-2 mx-4 flex-1 max-w-md">
+      <input name="q" type="search" placeholder="Search products..." class="w-full h-9 px-4 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/60" />
+      <button type="submit" class="h-9 px-4 rounded-full bg-black text-white text-sm font-semibold hover:opacity-90">Search</button>
+    </form>
+    <nav class="home-desktop-actions hidden xl:flex items-center gap-4 text-xs text-gray-600" aria-label="Account navigation">
+      <a class="hover:text-gray-900 flex items-center gap-2" href="profile.html" data-auth="in"><img id="headerAvatar" class="w-6 h-6 rounded-full object-cover bg-gray-200" alt="A" /><span>Profile</span></a>
+      <a class="hover:text-gray-900" href="wishlist.html" data-auth="in">Wishlist</a>
+      <a class="hover:text-gray-900" href="cart.html">Cart</a>
+      <a class="hover:text-gray-900" href="orders.html" data-auth="in">Orders</a>
+      <a class="hover:text-gray-900" href="login.html" data-auth="out">Login</a>
+      <a class="hover:text-gray-900" href="signup.html" data-auth="out">Register</a>
+      <button id="logoutBtn" class="hidden" data-auth="in">Logout</button>
+    </nav>
+    <div class="home-mobile-actions xl:hidden flex items-center">
+      <a href="cart.html" class="home-mobile-action text-gray-700 hover:text-accent" aria-label="Shopping cart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg></a>
+      <button id="mobileMenuToggle" class="home-mobile-action text-gray-800" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><svg class="menu-open-icon w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg><svg class="menu-close-icon hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg></button>
     </div>
-  </header>
+  </div>
+  <nav id="mobileMenu" class="home-mobile-menu hidden xl:hidden" aria-label="Mobile navigation">
+    <a href="index.html">Home</a><a href="products.html">Shop</a><a href="#categories">Categories</a><a href="profile.html" data-auth="in">My Account</a><a href="login.html" data-auth="out">Login</a><a href="signup.html" data-auth="out">Register</a><a href="seller-login.html" class="home-mobile-seller-link">Become a Seller</a>
+  </nav>
+</header>
 
-  <main class="mt-4 md:mt-6">
+  <main class="home-main mt-4 md:mt-6">
     <!-- HERO GRID -->
-    <section data-aos="fade-up" class="py-6 bg-white">
-      <div class="max-w-[1200px] mx-auto px-5 grid gap-4 md:gap-5 md:grid-cols-3 auto-rows-[260px] md:auto-rows-[320px]">
+    <section data-aos="fade-up" class="home-category-section py-6 bg-white">
+      <div id="categories" class="home-hero-grid max-w-[1200px] mx-auto px-5 grid gap-4 md:gap-5 md:grid-cols-3 auto-rows-[260px] md:auto-rows-[320px]">
         <!-- Large card -->
-        <div class="relative rounded md:row-span-2 overflow-hidden bg-[#f7dcd2] group transition-transform duration-300 hover:-translate-y-1 shadow-sm hover:shadow-smooth">
+        <div class="home-hero-main relative rounded md:row-span-2 overflow-hidden bg-[#f7dcd2] group transition-transform duration-300 hover:-translate-y-1 shadow-sm hover:shadow-smooth">
           <div class="absolute inset-0 bg-[url('images/women.jpg')] bg-no-repeat bg-cover bg-[position:center_center] transition-transform duration-700 ease-out will-change-transform group-hover:scale-105"></div>
           <div class="pointer-events-none absolute inset-y-0 left-0 w-2/3 md:w-1/2 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
           <div class="relative z-10 max-w-md md:max-w-lg p-8 md:p-12 text-white">
-            <h2 class="font-display text-5xl md:text-6xl text-black drop-shadow-md">Mutlivendour Store</h2>
-            <h3 class="mt-3 md:mt-4 text-sm leading-7 text-white/95 drop-shadow">One marketplace, many sellers—compare,</h3>
+            <h2 class="font-display text-5xl md:text-6xl text-black drop-shadow-md">Multi-Vendor Fashion</h2>
+            <h3 class="mt-3 md:mt-4 text-sm leading-7 text-white/95 drop-shadow">One marketplace, many sellersâ€”compare,</h3>
             <h3 class="mt-0 text-sm leading-7 text-white/95 drop-shadow">shop, and save in one place.</h3>
             <a href="products.html" class="text-sm font-semibold group-hover:text-accent underline-accent text-white/95 block mt-3 md:mt-4">SHOP NOW</a>
           </div>
@@ -147,7 +152,7 @@
     </section>
 
     <!-- NEW PRODUCTS (dynamic) -->
-    <section data-aos="fade-up" class="py-12">
+    <section data-aos="fade-up" class="home-new-products-section py-12">
       <div class="max-w-[1200px] mx-auto px-5">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
           <h2 class="text-2xl tracking-wide font-semibold underline-accent">NEW PRODUCT</h2>
@@ -159,17 +164,12 @@
             <li><a class="hover:text-accent" href="products.html?category=accessories">Accessories & Cosmetics</a></li>
           </ul>
         </div>
-        <div id="newProducts" class="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
-      </div>
-    </section>
-
-          <!-- Add other product cards with loading="lazy" and data-aos similarly -->
-        </div>
+        <div id="newProducts" class="home-product-grid grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
       </div>
     </section>
 
     <!-- CENTER PROMO -->
-    <section data-aos="fade-up" class="relative py-16 bg-gray-50">
+    <section data-aos="fade-up" class="home-promo-section relative py-16 bg-gray-50">
       <div class="max-w-[1200px] mx-auto px-5 text-center">
         <span class="text-[12px] tracking-[0.15em] text-accent font-semibold">THE CHLOE COLLECTION</span>
         <h2 class="font-display text-4xl mt-2">The Project Jacket</h2>
@@ -185,19 +185,19 @@
     <!-- CATEGORIES removed as tabs above provide filtering -->
 
     <!-- HOT TREND (dynamic) -->
-    <section data-aos="fade-up" class="py-12 bg-white">
+    <section data-aos="fade-up" class="home-trends-section py-12 bg-white">
       <div class="max-w-[1200px] mx-auto px-5">
         <div class="text-center mb-8">
           <h2 class="text-2xl tracking-wide font-semibold inline-block relative after:content-[''] after:absolute after:left-1/2 after:-bottom-2 after:-translate-x-1/2 after:w-16 after:h-[3px] after:bg-accent">HOT TREND</h2>
         </div>
 
-        <div id="hotTrend" class="grid gap-5 sm:grid-cols-2 md:grid-cols-3"></div>
+        <div id="hotTrend" class="home-product-grid home-trend-grid grid gap-5 sm:grid-cols-2 md:grid-cols-3"></div>
       </div>
     </section>
     
 
     <!-- COUNTDOWN HERO -->
-    <section data-aos="fade-up" class="pb-6 bg-white">
+    <section data-aos="fade-up" class="home-countdown-section pb-6 bg-white">
       <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-0 min-h-[440px]">
         <figure class="m-0 h-72 md:h-auto">
           <div class="w-full h-full bg-gray-200 flex items-center justify-center">
@@ -207,12 +207,12 @@
         <div class="bg-gray-100 flex flex-col items-center justify-center text-center px-6 py-10">
           <p class="tracking-[0.2em] text-gray-600 font-semibold">DISCOUNT</p>
           <h1 class="font-display text-5xl text-red-700 leading-tight">Summer 2025</h1>
-          <p class="font-semibold text-gray-800">SALE · <span class="text-red-700">50%</span></p>
-          <div class="flex items-end justify-center gap-6 my-4" id="countdown">
-            <div class="text-left"><span id="d" class="block text-5xl font-extrabold">00</span><small class="text-gray-600">Days</small></div>
-            <div class="text-left"><span id="h" class="block text-5xl font-extrabold">00</span><small class="text-gray-600">Hrs</small></div>
-            <div class="text-left"><span id="m" class="block text-5xl font-extrabold">00</span><small class="text-gray-600">Mins</small></div>
-            <div class="text-left"><span id="s" class="block text-5xl font-extrabold">00</span><small class="text-gray-600">Secs</small></div>
+          <p class="font-semibold text-gray-800">SALE Â· <span class="text-red-700">50%</span></p>
+          <div class="home-countdown flex items-end justify-center gap-6 my-4" id="countdown">
+            <div class="text-left"><span id="d" class="home-count-number block text-5xl font-extrabold">00</span><small class="text-gray-600">Days</small></div>
+            <div class="text-left"><span id="h" class="home-count-number block text-5xl font-extrabold">00</span><small class="text-gray-600">Hrs</small></div>
+            <div class="text-left"><span id="m" class="home-count-number block text-5xl font-extrabold">00</span><small class="text-gray-600">Mins</small></div>
+            <div class="text-left"><span id="s" class="home-count-number block text-5xl font-extrabold">00</span><small class="text-gray-600">Secs</small></div>
           </div>
           <a href="#" class="inline-block mt-1 px-5 py-3 rounded bg-black text-white font-bold">SHOP NOW</a>
           <div class="h-0.5 w-4/5 bg-red-700 mt-2"></div>
@@ -221,7 +221,7 @@
     </section>
 
     <!-- SERVICES -->
-    <section data-aos="fade-up" class="py-6">
+    <section data-aos="fade-up" class="home-services-section py-6">
       <div class="max-w-[1200px] mx-auto px-5 grid gap-5 md:grid-cols-3">
         <div class="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-xl">
           <img src="images/free-shipping.png" alt="Free shipping" class="w-10 h-10 object-contain" loading="lazy" />
@@ -239,7 +239,7 @@
     </section>
 
     <!-- INSTAGRAM STRIP -->
-    <section data-aos="fade-up" class="bg-white">
+    <section data-aos="fade-up" class="home-instagram-section bg-white">
       <div class="max-w-[1200px] mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-0">
         <a href="#" class="group block h-72 md:h-96 overflow-hidden col-span-2 sm:col-span-3 md:col-span-6">
           <img src="images/women.jpg" alt="Women" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
@@ -248,7 +248,7 @@
     </section>
 
     <!-- REVIEWS (dynamic) -->
-    <section data-aos="fade-up" class="py-12 bg-white">
+    <section data-aos="fade-up" class="home-reviews-section py-12 bg-white">
       <div class="max-w-[1200px] mx-auto px-5">
         <div class="text-center mb-8">
           <h2 class="text-2xl tracking-wide font-semibold inline-block relative after:content-[''] after:absolute after:left-1/2 after:-bottom-2 after:-translate-x-1/2 after:w-16 after:h-[3px] after:bg-accent">What customers say</h2>
@@ -260,7 +260,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer data-aos="fade-up" class="bg-white border-t border-gray-100">
+  <footer data-aos="fade-up" class="home-footer bg-white border-t border-gray-100">
     <div class="max-w-[1200px] mx-auto px-5 py-7 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <h3 class="font-display text-2xl">Ashion</h3>
@@ -306,7 +306,7 @@
         </ul>
       </div>
     </div>
-    <div class="border-t border-gray-100 text-center py-4 text-sm text-gray-600">Copyright © 2025. All rights reserved. Made with ❤️</div>
+    <div class="border-t border-gray-100 text-center py-4 text-sm text-gray-600">Copyright Â© 2025. All rights reserved. Made with â¤ï¸</div>
   </footer>
 
   <!-- AOS JS and refresh on image load to fix lazy-load + AOS issue -->
@@ -342,7 +342,6 @@
   const avatarUrl = getAvatar();
   const headImg = document.getElementById('headerAvatar');
   if (headImg && avatarUrl) headImg.src = avatarUrl;
-</script>
-<script type="module" src="./js/pages/homepage.js"></script>
+</script><script type="module" src="./js/pages/homepage.js"></script>
 </body>
 </html>

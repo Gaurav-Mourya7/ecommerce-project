@@ -2,9 +2,7 @@ package com.halo.ecommerce.Response;
 
 import com.halo.ecommerce.Domain.USER_ROLE;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
-@Component
 @Data
 public class AuthResponse {
 

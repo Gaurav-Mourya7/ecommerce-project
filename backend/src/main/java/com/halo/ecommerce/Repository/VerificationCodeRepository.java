@@ -1,6 +1,5 @@
 package com.halo.ecommerce.Repository;
 
-import com.halo.ecommerce.Entity.LoginOtpRequest;
 import com.halo.ecommerce.Entity.VerificationCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 

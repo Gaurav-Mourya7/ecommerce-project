@@ -1,5 +1,3 @@
-/* Tailwind-first overrides for homepage (kept intentionally minimal) */
-
 /* Accent underline helper used in headings/links */
 .underline-accent {
   position: relative;
@@ -14,4 +12,553 @@
   background: #e94545;
 }
 
-/* You can add tiny non-utility tweaks here if needed. Avoid global resets. */
+.home-header {
+  min-width: 0;
+}
+
+.home-header-inner {
+  gap: clamp(.35rem, 2vw, 1.25rem);
+}
+
+.home-logo {
+  flex: 0 0 auto;
+  color: #1f1b18;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.home-mobile-actions {
+  flex: 0 0 auto;
+  gap: .15rem;
+}
+
+.home-mobile-action {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-mobile-action:hover {
+  background: #f7f4f0;
+}
+
+.home-mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: calc(100svh - 4rem);
+  overflow-y: auto;
+  padding: .65rem max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)) 1rem;
+  border-top: 1px solid #f0ece8;
+  background: #fff;
+  box-shadow: 0 1rem 1.5rem rgba(31, 27, 24, .1);
+}
+
+.home-mobile-menu a {
+  display: flex;
+  min-height: 2.9rem;
+  align-items: center;
+  padding: .65rem .25rem;
+  border-bottom: 1px solid #f1eeeb;
+  color: #2a2521;
+  font-size: .92rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home-mobile-menu a:hover {
+  color: #d94f4a;
+}
+
+.home-mobile-menu .home-mobile-seller-link {
+  justify-content: center;
+  margin-top: .75rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: .6rem;
+  background: #d94f4a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.home-hero-grid,
+.home-product-grid,
+.home-header-inner,
+footer > div {
+  min-width: 0;
+}
+
+.home-hero-grid > *,
+.home-product-grid > * {
+  min-width: 0;
+}
+
+.home-hero-main h2 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.4rem, 11vw, 3.75rem);
+  line-height: 1;
+}
+
+.home-product-grid article h4 {
+  overflow-wrap: anywhere;
+}
+
+.home-product-grid .home-product-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.home-product-grid .home-product-image-wrap {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.home-countdown {
+  gap: clamp(.65rem, 4vw, 1.5rem);
+}
+
+.home-count-number {
+  font-size: clamp(1.75rem, 9vw, 3rem);
+  line-height: 1.05;
+}
+
+@media (max-width: 767px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 13.5rem;
+    padding-inline: 1rem;
+  }
+
+  .home-hero-grid > .home-hero-main {
+    min-height: 22rem;
+    grid-row: auto;
+  }
+
+  .home-hero-main > div:nth-child(2) {
+    width: 75%;
+  }
+
+  .home-hero-main > div:last-child {
+    max-width: 100%;
+    padding: clamp(1.25rem, 6vw, 2rem);
+  }
+
+  .home-hero-main h2 {
+    color: #fff;
+  }
+
+  .home-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+
+  .home-product-grid article {
+    padding: .65rem;
+  }
+
+  .home-product-grid article > div:last-child {
+    padding: .65rem .15rem .2rem;
+  }
+
+  .home-product-grid article h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .home-trend-grid article {
+    padding: .65rem;
+  }
+
+  .home-countdown-section {
+    padding-inline: 1rem;
+  }
+
+  footer form {
+    align-items: stretch;
+  }
+
+  footer form input {
+    min-width: 0;
+  }
+
+  footer form button {
+    flex: 0 0 auto;
+    padding-inline: .85rem;
+    font-size: .68rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .home-hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero-grid > .home-hero-main {
+    grid-column: 1 / -1;
+    min-height: 20rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .home-hero-grid {
+    padding-inline: 1.25rem;
+  }
+
+  .home-header-inner {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .home-header-inner {
+    gap: .75rem;
+  }
+
+  .home-header nav[aria-label="Main navigation"] {
+    margin-left: .5rem;
+  }
+
+  .home-header nav[aria-label="Main navigation"] ul {
+    gap: .65rem;
+    font-size: .72rem;
+  }
+
+  .home-header form[role="search"] {
+    max-width: 18rem;
+    margin-inline: .5rem;
+  }
+
+  .home-desktop-actions {
+    gap: .6rem;
+    font-size: .68rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-mobile-action,
+  .home-mobile-menu {
+    display: none;
+  }
+}
+
+@media (min-width: 1536px) {
+  .home-header-inner {
+    max-width: 1440px;
+  }
+}
+
+/* Ashion's homepage shares the warm, understated palette used by authentication. */
+body.home-page {
+  color: var(--ashion-ink);
+  background: #f7f4f0;
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+}
+
+.home-page .home-main {
+  margin-top: clamp(.5rem, 1.5vw, 1.25rem);
+  background: #f7f4f0;
+}
+
+.home-page .text-accent,
+.home-page .hover\:text-accent:hover {
+  color: var(--ashion-accent);
+}
+
+.home-page .bg-accent {
+  background-color: var(--ashion-accent);
+}
+
+.home-page .border-accent {
+  border-color: var(--ashion-accent);
+}
+
+.home-page .home-header {
+  border-color: var(--ashion-border);
+  background: rgba(247, 244, 240, .95);
+  box-shadow: 0 2px 14px rgba(46, 34, 26, .035);
+}
+
+.home-page .home-logo {
+  color: var(--ashion-ink);
+}
+
+.home-page .home-header nav[aria-label="Main navigation"] a,
+.home-page .home-desktop-actions a,
+.home-page .home-desktop-actions button {
+  color: var(--ashion-ink);
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.home-page .home-header nav[aria-label="Main navigation"] a:hover,
+.home-page .home-desktop-actions a:hover {
+  color: var(--ashion-accent);
+}
+
+.home-page .home-header nav[aria-label="Main navigation"] a[href="seller-login.html"] {
+  border-radius: 999px;
+  background: #e94545;
+  color: #fff;
+  padding: .45rem .8rem;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.home-page .home-header nav[aria-label="Main navigation"] a[href="seller-login.html"]:hover {
+  background: #d83434;
+  color: #fff;
+}
+
+.home-page .home-header form[role="search"] input {
+  border-color: var(--ashion-border);
+  background: rgba(255, 255, 255, .76);
+  color: var(--ashion-ink);
+}
+
+.home-page .home-header form[role="search"] button,
+.home-page .home-mobile-menu .home-mobile-seller-link {
+  background: var(--ashion-ink);
+  color: #fff;
+}
+
+.home-page .home-mobile-action {
+  color: var(--ashion-ink);
+}
+
+.home-page .home-mobile-action:hover {
+  background: #eee9e4;
+  color: var(--ashion-ink);
+}
+
+.home-page .home-mobile-menu {
+  border-color: var(--ashion-border);
+  background: #fff;
+}
+
+.home-page .home-mobile-menu a {
+  border-color: var(--ashion-border);
+  color: var(--ashion-ink);
+}
+
+.home-page .home-category-section {
+  background: #f7f4f0;
+}
+
+.home-page .home-hero-grid > * {
+  border-radius: .25rem;
+  box-shadow: 0 10px 28px rgba(46, 34, 26, .07);
+}
+
+.home-page .home-hero-main h2 {
+  max-width: 7ch;
+  color: #171411;
+  font-family: Cookie, cursive;
+  font-size: clamp(3rem, 4.5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: .9;
+  overflow-wrap: normal;
+  text-wrap: pretty;
+  text-shadow: 0 1px 3px rgba(255,255,255,.55);
+}
+
+.home-page .home-hero-main h3 {
+  max-width: 32ch;
+  line-height: 1.65;
+}
+
+.home-page .home-hero-grid > a > div:last-child h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+}
+
+.home-page .home-new-products-section {
+  background: #fff;
+  color: var(--ashion-ink);
+}
+
+.home-page .home-new-products-section h2,
+.home-page .home-trends-section h2,
+.home-page .home-reviews-section h2,
+.home-page .home-promo-section h2 {
+  color: var(--ashion-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.home-page .home-new-products-section ul {
+  color: var(--ashion-muted);
+}
+
+.home-page .home-new-products-section ul a:hover {
+  color: var(--ashion-accent);
+}
+
+.home-page .home-product-grid > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-page .home-product-grid article {
+  border: 1px solid var(--ashion-border);
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(46, 34, 26, .045);
+}
+
+.home-page .home-product-grid article:hover {
+  box-shadow: 0 12px 26px rgba(46, 34, 26, .1);
+}
+
+.home-page .home-product-grid .home-product-image-wrap {
+  background: #f1ede8;
+}
+
+.home-page .home-product-grid article h4 {
+  color: var(--ashion-ink);
+  font-weight: 500;
+}
+
+.home-page .home-product-grid article .text-accent {
+  color: var(--ashion-accent);
+}
+
+.home-page .home-promo-section {
+  border-block: 1px solid var(--ashion-border);
+  background: #f2eee9;
+}
+
+.home-page .home-promo-section a {
+  border-color: var(--ashion-ink);
+  color: var(--ashion-ink);
+}
+
+.home-page .home-trends-section,
+.home-page .home-reviews-section,
+.home-page .home-instagram-section {
+  background: #fff;
+}
+
+.home-page .home-trend-grid article {
+  border: 1px solid var(--ashion-border);
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(46, 34, 26, .045);
+}
+
+.home-page .home-countdown-section {
+  background: #f7f4f0;
+}
+
+.home-page .home-countdown-section > div > div:last-child {
+  background: #f2eee9;
+  color: var(--ashion-ink);
+}
+
+.home-page .home-countdown-section h1 {
+  color: var(--ashion-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+.home-page .home-countdown-section .text-red-700 {
+  color: var(--ashion-accent);
+}
+
+.home-page .home-countdown-section a {
+  border-radius: .5rem;
+  background: var(--ashion-ink);
+}
+
+.home-page .home-services-section {
+  background: #f7f4f0;
+}
+
+.home-page .home-services-section > div > div {
+  border-color: var(--ashion-border);
+  border-radius: .65rem;
+  background: #fff;
+}
+
+.home-page .home-services-section p,
+.home-page .home-reviews-section p {
+  color: var(--ashion-muted);
+}
+
+.home-page .home-footer {
+  border-color: var(--ashion-border);
+  background: #f7f4f0;
+  color: var(--ashion-ink);
+}
+
+.home-page .home-footer p,
+.home-page .home-footer ul {
+  color: var(--ashion-muted);
+}
+
+.home-page .home-footer h4 {
+  color: var(--ashion-ink);
+}
+
+.home-page .home-footer a {
+  transition: color .18s ease;
+}
+
+.home-page .home-footer a:hover {
+  color: var(--ashion-accent);
+}
+
+.home-page .home-footer form input {
+  min-width: 0;
+  border-color: var(--ashion-border);
+  background: #fff;
+  color: var(--ashion-ink);
+}
+
+.home-page .home-footer form button {
+  background: var(--ashion-ink);
+  box-shadow: none;
+}
+
+.home-page .home-footer > div:last-child {
+  border-color: var(--ashion-border);
+  color: var(--ashion-muted);
+}
+
+@media (max-width: 767px) {
+  .home-page .home-category-section {
+    padding-block: 1rem;
+  }
+
+  .home-page .home-new-products-section,
+  .home-page .home-trends-section,
+  .home-page .home-reviews-section {
+    padding-block: 2rem;
+  }
+
+  .home-page .home-hero-main h2 {
+    max-width: 10ch;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .home-page .home-footer > div:first-child {
+    gap: 1.5rem;
+  }
+}

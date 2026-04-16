@@ -1,12 +1,11 @@
 package com.halo.ecommerce.Entity;
 
-import com.halo.ecommerce.Request.LoginRequest;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
-public class VerificationCode extends LoginRequest{
+public class VerificationCode {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

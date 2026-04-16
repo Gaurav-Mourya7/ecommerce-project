@@ -34,11 +34,7 @@ public class CustomUserServiceImpl implements UserDetailsService {
                 return builderUserDetails(seller.getEmail(),seller.getPassword(),seller.getRole());
             }
         }
-        // Prefix-free: first try seller by plain email, then fallback to customer
-        Seller seller = sellerRepository.findByEmail(username);
-        if (seller != null) {
-            return builderUserDetails(seller.getEmail(), seller.getPassword(), seller.getRole());
-        }
+        // Unprefixed identities resolve only to customers; sellers must use the seller login flow.
         User user = userRepository.findByEmail(username);
         if(user!=null){
             return builderUserDetails(user.getEmail(),user.getPassword(),user.getRole());

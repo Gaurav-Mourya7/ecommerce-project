@@ -1,16 +1,15 @@
 package com.halo.ecommerce.Utils;
 
-import java.util.Random;
+import java.security.SecureRandom;
 
 public class OtpUtil {
-    public static String generateOtp() {
-        int otpLength = 6;
-        Random random = new Random();
-        StringBuilder otp = new StringBuilder(otpLength);
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
-        for (int i = 0; i < otpLength; i++) {
-            otp.append(random.nextInt(10));
-        }
-        return otp.toString();
+    public static String generateOtp() {
+        return generateOtp(SECURE_RANDOM);
+    }
+
+    public static String generateOtp(SecureRandom random) {
+        return String.format("%06d", random.nextInt(1_000_000));
     }
 }

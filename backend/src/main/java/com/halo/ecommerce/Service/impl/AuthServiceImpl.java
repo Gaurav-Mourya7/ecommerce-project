@@ -2,17 +2,17 @@ package com.halo.ecommerce.Service.impl;
 
 import com.halo.ecommerce.Config.JwtProvider;
 import com.halo.ecommerce.Domain.USER_ROLE;
+import com.halo.ecommerce.Domain.OtpPurpose;
 import com.halo.ecommerce.Entity.*;
 import com.halo.ecommerce.Repository.CartRepository;
 import com.halo.ecommerce.Repository.SellerRepository;
 import com.halo.ecommerce.Repository.UserRepository;
-import com.halo.ecommerce.Repository.VerificationCodeRepository;
 import com.halo.ecommerce.Request.LoginRequest;
 import com.halo.ecommerce.Response.AuthResponse;
 import com.halo.ecommerce.Response.SignupRequest;
 import com.halo.ecommerce.Service.AuthService;
-import com.halo.ecommerce.Service.EmailService;
-import com.halo.ecommerce.Utils.OtpUtil;
+import com.halo.ecommerce.Service.OtpChallengeService;
+import com.halo.ecommerce.Service.OtpChallengeException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -24,6 +24,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -39,68 +40,62 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final CartRepository cartRepository;
     private final JwtProvider jwtProvider;
-    private final VerificationCodeRepository verificationCodeRepository;
-    private final EmailService emailService;
-    private final AuthResponse authResponse;
+    private final OtpChallengeService otpChallengeService;
     private final CustomUserServiceImpl customUserService;
     private final SellerRepository sellerRepository;
 
 
     @Override
-    public String sentLoginOtp(String email,USER_ROLE role) throws Exception {
+    public String sentLoginOtp(String email, USER_ROLE role, OtpPurpose requestedPurpose) throws Exception {
 
-        // Prefix-free: accept raw email; legacy support if prefixed
-        String SIGNING_PREFIX = "signing_";
-        if (email.startsWith(SIGNING_PREFIX)) {
-            email = email.substring(SIGNING_PREFIX.length());
+        email = email.trim().toLowerCase(java.util.Locale.ROOT);
+        if (role != USER_ROLE.ROLE_SELLER && role != USER_ROLE.ROLE_CUSTOMER) {
+            throw new BadCredentialsException("Invalid OTP role");
         }
         if (role.equals(USER_ROLE.ROLE_SELLER)) {
+            if (requestedPurpose != OtpPurpose.SELLER_LOGIN) throw new BadCredentialsException("Invalid OTP purpose");
             Seller seller = sellerRepository.findByEmail(email);
             if(seller==null){
                 throw new Exception("seller not found");
             }
+            if (!seller.isEmailVerified() || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.SUSPENDED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.DEACTIVATED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.BANNED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.CLOSED) {
+                throw new BadCredentialsException("Seller account unavailable");
+            }
         } else {
-            // For customer flow, allow sending OTP even if the user doesn't exist yet (signup case)
-            // If the user exists, it's a login flow; either way, proceed to send OTP.
-            // No existence check/exception for customers here to support signup.
+            User existing = userRepository.findByEmail(email);
+            if (requestedPurpose == OtpPurpose.CUSTOMER_SIGNUP && existing != null) {
+                throw new BadCredentialsException("Account already exists; use login");
+            }
+            if (requestedPurpose == OtpPurpose.CUSTOMER_LOGIN && existing == null) {
+                throw new BadCredentialsException("Invalid credentials");
+            }
         }
 
-        VerificationCode isExist = verificationCodeRepository.findByEmail(email);
-        if (isExist!=null){
-            verificationCodeRepository.delete(isExist);
+        if (role.equals(USER_ROLE.ROLE_CUSTOMER)
+                && requestedPurpose != OtpPurpose.CUSTOMER_LOGIN && requestedPurpose != OtpPurpose.CUSTOMER_SIGNUP) {
+            throw new BadCredentialsException("Invalid OTP purpose");
         }
-        String otp = OtpUtil.generateOtp();
-        VerificationCode verificationCode = new VerificationCode();
-        verificationCode.setOtp(otp);
-        verificationCode.setEmail(email);
-        verificationCodeRepository.save(verificationCode);
-
-        String subject = "Gaurav market login/signup otp";
-        String text = "Your login/signup otp is:"+otp;
-
-        try {
-            emailService.sendVerificationOtpEmail(email,otp,subject,text);
-        } catch (Exception ignore) {
-            // In dev, we still return OTP even if email sending fails
-        }
-        return otp;
+        otpChallengeService.issue(email, requestedPurpose);
+        return "OTP sent";
     }
 
+    @Override
+    @Transactional(noRollbackFor = OtpChallengeException.class)
     public String createUser(SignupRequest signupRequest) throws Exception {
-
-        VerificationCode verificationCode = verificationCodeRepository.findByEmail(signupRequest.getEmail());
-        if(verificationCode==null || !verificationCode.getOtp().equals(signupRequest.getOtp())){
-            throw new Exception("wrong otp...");
-        }
-        User user = userRepository.findByEmail(signupRequest.getEmail());
-
-        if (user==null) {
+        String email = signupRequest.getEmail().trim().toLowerCase(java.util.Locale.ROOT);
+        User user = userRepository.findByEmail(email);
+        if (user != null) throw new BadCredentialsException("Account already exists; use login");
+        otpChallengeService.verify(email, OtpPurpose.CUSTOMER_SIGNUP, signupRequest.getOtp());
+        {
             User createdUser = new User();
             createdUser.setFullName(signupRequest.getFullName());
-            createdUser.setEmail(signupRequest.getEmail());
+            createdUser.setEmail(email);
             createdUser.setRole(USER_ROLE.ROLE_CUSTOMER);
             createdUser.setMobile("8964765423");
-            createdUser.setPassword(passwordEncoder.encode(signupRequest.getOtp()));
+            createdUser.setPassword(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
 
             user = userRepository.save(createdUser);
 
@@ -112,13 +107,14 @@ public class AuthServiceImpl implements AuthService {
         List<GrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new SimpleGrantedAuthority(USER_ROLE.ROLE_CUSTOMER.toString()));
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken(signupRequest.getEmail(),null,authorities);
+        Authentication authentication = new UsernamePasswordAuthenticationToken(email,null,authorities);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         return jwtProvider.generateToken(authentication);
     }
 
     @Override
+    @Transactional(noRollbackFor = OtpChallengeException.class)
     public AuthResponse signing(LoginRequest loginRequest) throws Exception {
 
         String username = loginRequest.getEmail();
@@ -127,6 +123,7 @@ public class AuthServiceImpl implements AuthService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         String token = jwtProvider.generateToken(authentication);
+        AuthResponse authResponse = new AuthResponse();
         authResponse.setJwt(token);
         authResponse.setMessage("Login success");
 
@@ -138,19 +135,21 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private Authentication authenticate(String username, String otp) throws Exception {
-        UserDetails userDetails = customUserService.loadUserByUsername(username);
-
         String SELLER_PREFIX="seller_";
-        if (username.startsWith(SELLER_PREFIX)){
+        boolean sellerLogin = username.startsWith(SELLER_PREFIX);
+        if (sellerLogin){
             username = username.substring(SELLER_PREFIX.length());
         }
-        if (userDetails == null) {
-            throw new BadCredentialsException("Invalid username");
-        }
-
-        VerificationCode code = verificationCodeRepository.findByEmail(username);
-        if (code == null || !code.getOtp().equals(otp)) {
-            throw new Exception("Invalid OTP");
+        UserDetails userDetails = customUserService.loadUserByUsername(sellerLogin ? SELLER_PREFIX + username : username);
+        otpChallengeService.verify(username, sellerLogin ? OtpPurpose.SELLER_LOGIN : OtpPurpose.CUSTOMER_LOGIN, otp);
+        if (sellerLogin) {
+            Seller seller = sellerRepository.findByEmail(username);
+            if (seller == null || !seller.isEmailVerified() || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.SUSPENDED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.DEACTIVATED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.BANNED
+                    || seller.getAccountStatus() == com.halo.ecommerce.Domain.AccountStatus.CLOSED) {
+                throw new BadCredentialsException("Seller account unavailable");
+            }
         }
 
         return new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

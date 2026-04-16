@@ -9,6 +9,10 @@ import com.halo.ecommerce.Exceptions.SellerException;
 import com.halo.ecommerce.Repository.AddressReepository;
 import com.halo.ecommerce.Repository.SellerRepository;
 import com.halo.ecommerce.Service.SellerService;
+import com.halo.ecommerce.Service.OtpChallengeService;
+import com.halo.ecommerce.Domain.OtpPurpose;
+import com.halo.ecommerce.Service.OtpChallengeException;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +27,7 @@ public class SellerServiceImpl implements SellerService {
     private final JwtProvider jwtProvider;
     private final PasswordEncoder passwordEncoder;
     private final AddressReepository addressReepository;
+    private final OtpChallengeService otpChallengeService;
 
     @Override
     public Seller getSellerProfile(String jwt) throws Exception {
@@ -32,14 +37,20 @@ public class SellerServiceImpl implements SellerService {
     }
 
     @Override
+    @Transactional
     public Seller createSeller(Seller seller) throws Exception {
+        seller.setEmail(com.halo.ecommerce.Service.OtpChallengeService.normalizeEmail(seller.getEmail()));
 
         Seller sellerExist = sellerRepository.findByEmail(seller.getEmail());
         if (sellerExist!=null){
-            throw new Exception("seller already exist , used by different email");
+            if (!sellerExist.isEmailVerified() && sellerExist.getAccountStatus() == AccountStatus.PENDING_VERIFICATION) {
+                otpChallengeService.issue(sellerExist.getEmail(), OtpPurpose.SELLER_EMAIL_VERIFICATION);
+                return sellerExist;
+            }
+            throw new Exception("seller already exists");
         }
 
-        Address savedAddress = addressReepository.save(seller.getPickupAddress());
+        addressReepository.save(seller.getPickupAddress());
 
         Seller newSeller = new Seller();
         newSeller.setEmail(seller.getEmail());
@@ -52,7 +63,9 @@ public class SellerServiceImpl implements SellerService {
         newSeller.setBankDetails(seller.getBankDetails());
         newSeller.setBusinessDetails(seller.getBusinessDetails());
 
-        return sellerRepository.save(newSeller);
+        Seller savedSeller = sellerRepository.save(newSeller);
+        otpChallengeService.issue(savedSeller.getEmail(), OtpPurpose.SELLER_EMAIL_VERIFICATION);
+        return savedSeller;
     }
 
     @Override
@@ -140,8 +153,10 @@ public class SellerServiceImpl implements SellerService {
     }
 
     @Override
+    @Transactional(noRollbackFor = OtpChallengeException.class)
     public Seller verifyEmail(String email, String otp) throws Exception {
 
+        otpChallengeService.verify(email, OtpPurpose.SELLER_EMAIL_VERIFICATION, otp);
         Seller seller = getSellerByEmail(email);
         seller.setEmailVerified(true);
         return sellerRepository.save(seller);

@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cookie&display=swap');
+
+:root {
+  --ashion-ink: #1f1b18;
+  --ashion-muted: #746d68;
+  --ashion-accent: #d94f4a;
+  --ashion-border: #e8e2dd;
+  --ashion-background: #f7f4f0;
+  --ashion-surface: #fff;
+}
+
+body:not(.home-page):not(.auth-page) {
+  color: var(--ashion-ink);
+  background: var(--ashion-background);
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+body:not(.home-page):not(.auth-page) > header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-color: var(--ashion-border);
+  background: rgba(247, 244, 240, .96);
+  box-shadow: 0 2px 14px rgba(46, 34, 26, .045);
+  backdrop-filter: blur(14px);
+}
+
+body:not(.home-page):not(.auth-page) > header > div {
+  height: auto;
+  min-height: 4rem;
+  flex-wrap: wrap;
+  gap: .35rem clamp(.75rem, 2vw, 1.5rem);
+  padding-block: .45rem;
+}
+
+body:not(.home-page):not(.auth-page) > header > div > a:first-child {
+  flex: 0 0 auto;
+  color: var(--ashion-ink);
+  font-family: Cookie, cursive;
+  font-size: 2.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+body:not(.home-page):not(.auth-page) > header nav {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  color: var(--ashion-ink);
+  font-size: .78rem;
+}
+
+body:not(.home-page):not(.auth-page) > header nav a,
+body:not(.home-page):not(.auth-page) > header nav button {
+  min-height: 2.25rem;
+  align-items: center;
+  color: var(--ashion-ink);
+  font: inherit;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+body:not(.home-page):not(.auth-page) > header nav a:hover,
+body:not(.home-page):not(.auth-page) > header nav button:hover,
+body:not(.home-page):not(.auth-page) > header nav a.text-accent,
+body:not(.home-page):not(.auth-page) > header nav a.font-medium {
+  color: var(--ashion-accent);
+}
+
+body:not(.home-page):not(.auth-page) > header form[role="search"] {
+  flex: 1 1 13rem;
+  max-width: 24rem;
+  min-width: min(100%, 13rem);
+}
+
+body:not(.home-page):not(.auth-page) > header form[role="search"] input {
+  min-width: 0;
+  border-color: var(--ashion-border);
+  background: rgba(255, 255, 255, .8);
+}
+
+body:not(.home-page):not(.auth-page) main,
+body:not(.home-page):not(.auth-page) main > div,
+body:not(.home-page):not(.auth-page) main section,
+body:not(.home-page):not(.auth-page) main aside {
+  min-width: 0;
+}
+
+body:not(.home-page):not(.auth-page) main h1,
+body:not(.home-page):not(.auth-page) main h2,
+body:not(.home-page):not(.auth-page) main h3 {
+  color: var(--ashion-ink);
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+body:not(.home-page):not(.auth-page) .border,
+body:not(.home-page):not(.auth-page) .border-b {
+  border-color: var(--ashion-border);
+}
+
+body:not(.home-page):not(.auth-page) main .bg-white.rounded,
+body:not(.home-page):not(.auth-page) main .bg-white.rounded-lg,
+body:not(.home-page):not(.auth-page) main .bg-white.rounded-xl,
+body:not(.home-page):not(.auth-page) main .border.rounded,
+body:not(.home-page):not(.auth-page) main .border.rounded-lg {
+  border-color: var(--ashion-border);
+  border-radius: .85rem;
+  box-shadow: 0 .6rem 1.6rem rgba(46, 34, 26, .055);
+}
+
+body:not(.home-page):not(.auth-page) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+body:not(.home-page):not(.auth-page) select,
+body:not(.home-page):not(.auth-page) textarea {
+  min-height: 2.75rem;
+  border-color: var(--ashion-border);
+  border-radius: .6rem;
+  background-color: #fff;
+  color: var(--ashion-ink);
+  font: inherit;
+  font-size: .9rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+body:not(.home-page):not(.auth-page) textarea {
+  min-height: 8rem;
+}
+
+body:not(.home-page):not(.auth-page) input::placeholder,
+body:not(.home-page):not(.auth-page) textarea::placeholder {
+  color: #a39a93;
+}
+
+body:not(.home-page):not(.auth-page) input:focus,
+body:not(.home-page):not(.auth-page) select:focus,
+body:not(.home-page):not(.auth-page) textarea:focus {
+  border-color: var(--ashion-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(217, 79, 74, .13);
+}
+
+body:not(.home-page):not(.auth-page) input[type="checkbox"],
+body:not(.home-page):not(.auth-page) input[type="radio"] {
+  accent-color: var(--ashion-accent);
+}
+
+body:not(.home-page):not(.auth-page) .bg-black {
+  background-color: var(--ashion-ink);
+}
+
+body:not(.home-page):not(.auth-page) .bg-accent {
+  background-color: var(--ashion-accent);
+}
+
+body:not(.home-page):not(.auth-page) .bg-black:hover,
+body:not(.home-page):not(.auth-page) .bg-accent:hover {
+  filter: brightness(.94);
+}
+
+body:not(.home-page):not(.auth-page) button:focus-visible,
+body:not(.home-page):not(.auth-page) a:focus-visible {
+  outline: 3px solid rgba(217, 79, 74, .35);
+  outline-offset: 2px;
+}
+
+body:not(.home-page):not(.auth-page) > footer {
+  border-top: 1px solid var(--ashion-border);
+  background: var(--ashion-surface);
+  color: var(--ashion-ink);
+}
+
+body:not(.home-page):not(.auth-page) > footer h1,
+body:not(.home-page):not(.auth-page) > footer h2,
+body:not(.home-page):not(.auth-page) > footer h3,
+body:not(.home-page):not(.auth-page) > footer a,
+body:not(.home-page):not(.auth-page) > footer p,
+body:not(.home-page):not(.auth-page) > footer span {
+  color: var(--ashion-ink);
+}
+
+body:not(.home-page):not(.auth-page) > footer a:hover {
+  color: var(--ashion-accent);
+}
+
+@media (max-width: 767px) {
+  body:not(.home-page):not(.auth-page) > header nav.hidden {
+    display: flex !important;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    padding-top: .35rem;
+    border-top: 1px solid var(--ashion-border);
+  }
+
+  body:not(.home-page):not(.auth-page) > header form[role="search"] {
+    flex: 1 1 12rem;
+    max-width: 100%;
+  }
+
+  body:not(.home-page):not(.auth-page) main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  body:not(.home-page):not(.auth-page) > header nav {
+    gap: .2rem .55rem;
+    font-size: .75rem;
+  }
+
+  body:not(.home-page):not(.auth-page) > header nav a,
+  body:not(.home-page):not(.auth-page) > header nav button {
+    min-height: 2.5rem;
+  }
+}

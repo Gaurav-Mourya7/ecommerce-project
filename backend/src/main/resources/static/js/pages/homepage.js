@@ -1,6 +1,34 @@
 import { http } from "../api/http.js";
 
-document.addEventListener("DOMContentLoaded", initHomepage);
+document.addEventListener("DOMContentLoaded", () => {
+  initHomepage();
+  initMobileMenu();
+});
+
+function initMobileMenu() {
+  const toggle = document.getElementById('mobileMenuToggle');
+  const menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+
+  const setMenuOpen = (isOpen) => {
+    menu.classList.toggle('hidden', !isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    toggle.querySelector('.menu-open-icon')?.classList.toggle('hidden', isOpen);
+    toggle.querySelector('.menu-close-icon')?.classList.toggle('hidden', !isOpen);
+  };
+
+  toggle.addEventListener('click', () => {
+    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1280) setMenuOpen(false);
+  });
+}
 
 async function initHomepage() {
   try {
@@ -99,10 +127,10 @@ function renderProducts(items) {
     return `
     <a href="product-detail.html?id=${p.id}" class="block">
       <article class="group rounded bg-white shadow-sm hover:-translate-y-1 hover:shadow-smooth transition">
-        <div class="h-72 bg-gray-100 rounded-t relative overflow-hidden">
+        <div class="home-product-image-wrap h-72 bg-gray-100 rounded-t relative overflow-hidden">
           <img src="${imagePath}"
                alt="${p.title || 'Product'}"
-               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+               class="home-product-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                loading="lazy" 
                onerror="this.src='./images/placeholder.png'" />
           ${p.discountPercent ? `<span class="absolute left-3 top-3 text-[10px] font-semibold text-white bg-emerald-500 rounded px-2 py-1">-${p.discountPercent}%</span>` : ""}
@@ -216,10 +244,10 @@ function renderHotTrend(items) {
     return `
     <a href="product-detail.html?id=${p.id}" class="block">
       <article class="rounded bg-white p-5 text-center shadow-smooth hover:-translate-y-1 transition" data-aos="zoom-in">
-        <div class="h-72 bg-gray-100 rounded-t overflow-hidden relative">
+        <div class="home-product-image-wrap h-72 bg-gray-100 rounded-t overflow-hidden relative">
           <img src="${imagePath}" 
                alt="${p.title || 'Product'}" 
-               class="w-full h-full object-cover" 
+               class="home-product-image w-full h-full object-cover"
                loading="lazy" 
                onerror="this.src='./images/placeholder.png'" />
           <span class="absolute right-3 top-3 text-[10px] font-semibold text-white ${stockStatusClass} rounded px-2 py-1">${stockStatusText}</span>

@@ -3,90 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seller Login</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#f7f4f0" />
+  <title>Seller access | Ashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
 </head>
-<body class="font-sans text-gray-900">
-  <div class="min-h-screen grid place-items-center">
-    <div class="w-full max-w-lg border rounded p-6 bg-white shadow-sm">
-      <h1 class="text-xl font-semibold mb-4">Become a Seller</h1>
-      <div class="grid grid-cols-2 gap-2 mb-4">
-        <button id="tabSignup" class="px-3 py-2 rounded bg-black text-white">Signup</button>
-        <button id="tabLogin" class="px-3 py-2 rounded border">Login</button>
+<body class="auth-page">
+
+  <main class="auth-shell">
+    <aside class="auth-aside" aria-label="Ashion seller marketplace">
+      <a href="index.html" class="auth-aside-brand">Ashion</a>
+      <div class="auth-aside-copy">
+        <p class="auth-eyebrow">For independent fashion businesses</p>
+        <h1>Grow your shop with Ashion.</h1>
+        <p>Manage your storefront, reach new customers, and build your brand in a curated marketplace.</p>
       </div>
-      <!-- SIGNUP -->
-      <form id="createSellerForm" class="grid gap-2 mb-6">
-        <div class="grid grid-cols-2 gap-2">
-          <input id="s_sellerName" placeholder="Seller Name" class="border rounded px-3 py-2" required />
-          <input id="s_email" type="email" placeholder="Seller Email" class="border rounded px-3 py-2" required />
+      <span class="auth-helper-text">Seller accounts are verified before access is granted.</span>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-card auth-card-wide seller-auth-card" data-auth-card>
+        <a href="index.html" class="auth-mobile-brand">Ashion</a>
+        <p class="auth-eyebrow">Ashion for business</p>
+        <h1 class="auth-heading">Seller account</h1>
+        <p class="auth-description">Register your store or sign in to manage your business.</p>
+        <div class="seller-auth-tabs" role="tablist" aria-label="Seller account access">
+        <button id="tabSignup" type="button" role="tab" aria-selected="true" aria-controls="createSellerForm">Register</button>
+        <button id="tabLogin" type="button" role="tab" aria-selected="false" aria-controls="loginForm">Sign in</button>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <input id="s_mobile" placeholder="Mobile" class="border rounded px-3 py-2" required />
-          <input id="s_gstin" placeholder="GSTIN (optional)" class="border rounded px-3 py-2" />
+        <!-- SIGNUP -->
+        <form id="createSellerForm" class="auth-form mb-6">
+        <button class="google-signin-button" type="button" data-google-signin="seller" aria-describedby="sellerGoogleStatus">
+          <svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.75 3.28-8.09Z" />
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z" />
+            <path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.15a11 11 0 0 0 0 9.88l3.69-2.84Z" />
+            <path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.65l3.15-3.15C17.45 2.08 14.97 1 12 1a11 11 0 0 0-9.85 6.06l3.69 2.84C6.71 7.3 9.14 5.37 12 5.37Z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <p id="sellerGoogleStatus" class="auth-status" data-google-status role="status" aria-live="polite" hidden></p>
+        <div class="seller-form-grid">
+          <input id="s_sellerName" aria-label="Seller name" placeholder="Seller Name" class="auth-input" required />
+          <input id="s_email" type="email" aria-label="Seller email" autocomplete="email" placeholder="Seller Email" class="auth-input" required />
         </div>
-        <fieldset class="border rounded p-3">
-          <legend class="text-sm font-medium">Business Details</legend>
-          <div class="grid grid-cols-2 gap-2 mt-2">
-            <input id="b_name" placeholder="Business Name" class="border rounded px-3 py-2" required />
-            <input id="b_email" type="email" placeholder="Business Email" class="border rounded px-3 py-2" />
-            <input id="b_mobile" placeholder="Business Mobile" class="border rounded px-3 py-2" />
-            <input id="b_address" placeholder="Business Address" class="border rounded px-3 py-2 col-span-2" />
+        <div class="seller-form-grid">
+          <input id="s_mobile" type="tel" aria-label="Seller mobile number" autocomplete="tel" placeholder="Mobile" class="auth-input" required />
+          <input id="s_gstin" aria-label="GSTIN (optional)" placeholder="GSTIN (optional)" class="auth-input" />
+        </div>
+        <fieldset class="seller-fieldset">
+          <legend>Business Details</legend>
+          <div class="seller-form-grid">
+            <input id="b_name" aria-label="Business name" placeholder="Business Name" class="auth-input" required />
+            <input id="b_email" type="email" aria-label="Business email" placeholder="Business Email" class="auth-input" />
+            <input id="b_mobile" type="tel" aria-label="Business mobile" placeholder="Business Mobile" class="auth-input" />
+            <input id="b_address" aria-label="Business address" placeholder="Business Address" class="auth-input seller-full-width" />
           </div>
         </fieldset>
-        <fieldset class="border rounded p-3">
-          <legend class="text-sm font-medium">Bank Details</legend>
-          <div class="grid grid-cols-2 gap-2 mt-2">
-            <input id="bank_holder" placeholder="Account Holder Name" class="border rounded px-3 py-2" required />
-            <input id="bank_number" placeholder="Account Number" class="border rounded px-3 py-2" required />
-            <input id="bank_ifsc" placeholder="IFSC Code" class="border rounded px-3 py-2 col-span-2" required />
+        <fieldset class="seller-fieldset">
+          <legend>Bank Details</legend>
+          <div class="seller-form-grid">
+            <input id="bank_holder" aria-label="Bank account holder name" autocomplete="name" placeholder="Account Holder Name" class="auth-input" required />
+            <input id="bank_number" aria-label="Bank account number" autocomplete="off" placeholder="Account Number" class="auth-input" required />
+            <input id="bank_ifsc" aria-label="IFSC code" autocomplete="off" placeholder="IFSC Code" class="auth-input seller-full-width" required />
           </div>
         </fieldset>
-        <fieldset class="border rounded p-3">
-          <legend class="text-sm font-medium">Pickup Address</legend>
-          <div class="grid grid-cols-2 gap-2 mt-2">
-            <input id="p_name" placeholder="Contact Name" class="border rounded px-3 py-2" required />
-            <input id="p_mobile" placeholder="Contact Mobile" class="border rounded px-3 py-2" required />
-            <input id="p_address" placeholder="Address" class="border rounded px-3 py-2 col-span-2" required />
-            <input id="p_city" placeholder="City" class="border rounded px-3 py-2" required />
-            <input id="p_state" placeholder="State" class="border rounded px-3 py-2" required />
-            <input id="p_pin" placeholder="PIN Code" class="border rounded px-3 py-2" required />
+        <fieldset class="seller-fieldset">
+          <legend>Pickup Address</legend>
+          <div class="seller-form-grid">
+            <input id="p_name" aria-label="Pickup contact name" autocomplete="name" placeholder="Contact Name" class="auth-input" required />
+            <input id="p_mobile" type="tel" aria-label="Pickup contact mobile" autocomplete="tel" placeholder="Contact Mobile" class="auth-input" required />
+            <input id="p_address" aria-label="Pickup street address" autocomplete="street-address" placeholder="Address" class="auth-input seller-full-width" required />
+            <input id="p_city" aria-label="Pickup city" autocomplete="address-level2" placeholder="City" class="auth-input" required />
+            <input id="p_state" aria-label="Pickup state" autocomplete="address-level1" placeholder="State" class="auth-input" required />
+            <input id="p_pin" aria-label="Pickup PIN code" autocomplete="postal-code" placeholder="PIN Code" class="auth-input" required />
           </div>
         </fieldset>
-        <button class="w-full px-4 py-2 rounded bg-black text-white">Create Seller</button>
-        <p id="createOut" class="text-xs text-gray-600"></p>
+        <button class="auth-button" type="submit">Create seller account</button>
+        <p id="createOut" class="auth-status" role="status" aria-live="polite"></p>
       </form>
-      <!-- LOGIN -->
-      <form id="loginForm" class="grid gap-2 hidden">
-        <input id="l_email" type="email" placeholder="Seller Email" class="w-full border rounded px-3 py-2" required />
-        <div class="flex items-center gap-2">
-          <input id="l_otp" placeholder="OTP" class="flex-1 border rounded px-3 py-2" required />
-          <button id="btnLogin" class="px-3 py-2 border rounded">Login</button>
+      <form id="verifyForm" class="auth-form mb-6">
+        <h2 class="auth-heading auth-subheading">Verify seller email</h2>
+        <label class="auth-field" for="s_verify_email">Seller email
+          <input id="s_verify_email" type="email" autocomplete="email" placeholder="Seller Email" class="auth-input" required />
+        </label>
+        <label class="auth-field" for="s_otp">Email verification code
+          <input id="s_otp" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Email OTP" class="auth-input" required />
+        </label>
+        <div class="auth-inline-row">
+          <button class="auth-visibility-toggle" type="button" data-toggle-visibility="s_otp" aria-controls="s_otp" aria-pressed="false">Show code</button>
         </div>
-        <div class="flex items-center justify-start">
-          <button id="btnSendOtp" type="button" class="text-sm underline">Send OTP</button>
+        <button class="auth-secondary-button" type="submit">Verify email</button>
+        <p id="verifyOut" class="auth-status" role="status" aria-live="polite"></p>
+        </form>
+        <!-- LOGIN -->
+        <form id="loginForm" class="auth-form hidden">
+        <button class="google-signin-button" type="button" data-google-signin="seller" aria-describedby="sellerGoogleLoginStatus">
+          <svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.75 3.28-8.09Z" />
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z" />
+            <path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.15a11 11 0 0 0 0 9.88l3.69-2.84Z" />
+            <path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.65l3.15-3.15C17.45 2.08 14.97 1 12 1a11 11 0 0 0-9.85 6.06l3.69 2.84C6.71 7.3 9.14 5.37 12 5.37Z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <p id="sellerGoogleLoginStatus" class="auth-status" data-google-status role="status" aria-live="polite" hidden></p>
+        <div class="auth-divider" aria-hidden="true">or use seller email</div>
+        <label class="auth-field" for="l_email">Seller email
+          <input id="l_email" type="email" autocomplete="email" placeholder="Seller Email" class="auth-input" required />
+        </label>
+        <div class="auth-code-row">
+          <label class="auth-field" for="l_otp">One-time code
+            <input id="l_otp" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="OTP" class="auth-input" required />
+          </label>
+          <button id="btnLogin" type="submit" class="auth-secondary-button">Sign in</button>
         </div>
-        <p id="loginOut" class="text-xs text-gray-600"></p>
-      </form>
-      <p class="text-sm mt-4">User login? <a href="login.html" class="underline">Go to customer login</a></p>
-    </div>
-  </div>
+        <div class="auth-inline-row">
+          <button class="auth-visibility-toggle" type="button" data-toggle-visibility="l_otp" aria-controls="l_otp" aria-pressed="false">Show code</button>
+          <button id="btnSendOtp" type="button" class="auth-text-link">Send code</button>
+        </div>
+        <p id="loginOut" class="auth-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="auth-footer-links">
+        <span>Shopping with Ashion?</span><a href="login.html">Customer sign in</a>
+      </div>
+      </div>
+    </section>
+  </main>
   <script type="module" src="./js/api/http.js"></script>
   <script type="module" src="./js/api/seller.js"></script>
   <script type="module" src="./js/pages/seller-login.js"></script>
   <script>
-    // simple tab toggle without module import
-    document.getElementById('tabSignup')?.addEventListener('click',()=>{
-      document.getElementById('createSellerForm')?.classList.remove('hidden');
-      document.getElementById('loginForm')?.classList.add('hidden');
-      document.getElementById('tabSignup')?.classList.add('bg-black','text-white');
-      document.getElementById('tabLogin')?.classList.remove('bg-black','text-white');
-    });
-    document.getElementById('tabLogin')?.addEventListener('click',()=>{
-      document.getElementById('createSellerForm')?.classList.add('hidden');
-      document.getElementById('loginForm')?.classList.remove('hidden');
-      document.getElementById('tabLogin')?.classList.add('bg-black','text-white');
-      document.getElementById('tabSignup')?.classList.remove('bg-black','text-white');
-    });
+    const signupTab = document.getElementById('tabSignup');
+    const loginTab = document.getElementById('tabLogin');
+    const signupForm = document.getElementById('createSellerForm');
+    const verifyForm = document.getElementById('verifyForm');
+    const loginForm = document.getElementById('loginForm');
+    const showSellerPanel = (showSignup) => {
+      signupForm?.classList.toggle('hidden', !showSignup);
+      verifyForm?.classList.toggle('hidden', !showSignup);
+      loginForm?.classList.toggle('hidden', showSignup);
+      signupTab?.setAttribute('aria-selected', String(showSignup));
+      loginTab?.setAttribute('aria-selected', String(!showSignup));
+    };
+    signupTab?.addEventListener('click', () => showSellerPanel(true));
+    loginTab?.addEventListener('click', () => showSellerPanel(false));
   </script>
 </body>
 </html>

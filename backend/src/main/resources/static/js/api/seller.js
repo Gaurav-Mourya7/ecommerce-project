@@ -41,8 +41,8 @@ export function createSeller(payload) {
   return http(`/sellers`, { method: 'POST', body: JSON.stringify(payload) });
 }
 
-export function verifySellerOtp(otp) {
-  return http(`/sellers/verify/otp/${otp}`, { method: 'PATCH' });
+export function verifySellerOtp({ email, otp }) {
+  return http(`/sellers/verify/otp`, { method: 'PATCH', body: JSON.stringify({ email, otp }) });
 }
 
 export function loginSeller({ email, otp }) {

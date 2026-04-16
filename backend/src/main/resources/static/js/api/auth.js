@@ -1,9 +1,9 @@
 import { http } from "./http.js";
 
-export function sendOtp({ email, role = "ROLE_CUSTOMER" }) {
+export function sendOtp({ email, role = "ROLE_CUSTOMER", purpose = "CUSTOMER_LOGIN" }) {
   return http(`/auth/sent/login-signup-otp`, {
     method: "POST",
-    body: JSON.stringify({ email, role })
+    body: JSON.stringify({ email, role, purpose })
   });
 }
 

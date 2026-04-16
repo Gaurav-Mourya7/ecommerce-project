@@ -34,7 +34,7 @@ public class AppConfig implements WebMvcConfigurer {
 
                         // Public endpoints
                         .requestMatchers(HttpMethod.GET, "/home/categories").permitAll() // homepage display
-                        .requestMatchers(HttpMethod.PATCH, "/sellers/verify/otp/**").permitAll()
+                        .requestMatchers(HttpMethod.PATCH, "/sellers/verify/otp", "/sellers/verify/otp/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/sellers/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/products/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/user/products/*/reviews").permitAll()
